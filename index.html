@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="한국과 미국 증시의 거래 시간을 한눈에 보는 한미증시24 Windows 시계.">
+  <title>한미증시24 Windows 다운로드</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="한미증시24 홈">한미증시<span>24</span></a>
+    <a href="https://github.com/woondot/hanmi24-releases/releases">버전 기록 ↗</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="release">WINDOWS · v3.2.5</p>
+        <h1 id="headline">한국과 미국<br>증시시간을 한눈에</h1>
+        <p>24시간 문자판에서 장 구간을 확인하고, 서울·뉴욕 시각과 거래 시작·종료 알림을 함께 보세요.</p>
+        <a class="download" href="https://github.com/woondot/hanmi24-releases/releases/download/v3.2.5/Hanmi24-v3.2.5-Windows-Setup.zip">Windows 설치본 다운로드 <span aria-hidden="true">↓</span></a>
+        <p class="meta">ZIP · 4.1 MB</p>
+      </div>
+      <figure>
+        <div class="live-clock">
+          <img id="clock-dial" src="./hanmi24-clock.png" width="760" height="760" alt="한국장과 미국장 거래 구간이 색으로 표시된 24시간 문자판">
+          <div class="clock-readouts">
+            <img class="clock-logo" src="./hanmi24-logo.png" alt="한미증시24">
+            <div class="clock-city seoul">
+              <strong>Seoul</strong>
+              <time id="seoul-date"></time>
+              <canvas id="seoul-display" width="360" height="80" aria-hidden="true"></canvas>
+              <time id="seoul-time" class="sr-only"></time>
+            </div>
+            <div class="clock-city new-york">
+              <strong>New York</strong>
+              <time id="new-york-date"></time>
+              <canvas id="new-york-display" width="360" height="80" aria-hidden="true"></canvas>
+              <time id="new-york-time" class="sr-only"></time>
+            </div>
+          </div>
+          <div class="clock-hand" id="clock-hand" aria-hidden="true"></div>
+          <span class="clock-hub" aria-hidden="true"></span>
+        </div>
+        <noscript>실시간 시계는 JavaScript가 켜져 있을 때 표시됩니다.</noscript>
+        <figcaption>24초 데모 · 1초마다 시계 시간 1시간</figcaption>
+      </figure>
+    </section>
+    <section class="install" aria-labelledby="install-heading">
+      <h2 id="install-heading">설치 방법</h2>
+      <ol>
+        <li>기존 한미증시24가 실행 중이면 종료합니다.</li>
+        <li>다운로드한 ZIP의 파일을 한 폴더에 모두 풉니다.</li>
+        <li><code>Install.vbs</code>를 실행하고 설치를 완료합니다.</li>
+      </ol>
+    </section>
+  </main>
+    <footer class="site-footer">
+    <span>한미증시24</span>
+    <address>Developer · Kim Woonhak <a href="mailto:woondot@gmail.com">woondot@gmail.com</a></address>
+  </footer>
+  <script src="./clock.js" defer></script>
+</body>
+</html>
