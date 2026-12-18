@@ -1,0 +1,139 @@
+:root {
+  color-scheme: dark;
+  --ink: #f0f3fa;
+  --muted: #a8b4c7;
+  --border: #2a3445;
+  font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+  background: #121824;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; width: min(1120px, 100% - 44px); }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #f6cc61; outline-offset: 5px; }
+.site-header {
+  min-height: 76px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-header a { text-decoration: none; }
+.site-header a:last-child { color: var(--muted); font-size: .9rem; }
+.brand { font-size: 1.35rem; font-weight: 800; }
+.brand span { color: #f05aa2; }
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  min-height: 560px;
+  padding: 50px 0;
+}
+.release { color: #f6cc61; font-size: .83rem; font-weight: 700; letter-spacing: .09em; }
+h1 { margin: .35em 0; line-height: 1.17; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.055em; }
+.hero-copy > p:not(.release) { color: var(--muted); line-height: 1.7; max-width: 34ch; }
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 7px;
+  background: #f0f3fa;
+  color: #121824;
+  text-decoration: none;
+  font-weight: 800;
+}
+.download:hover { background: #f6cc61; }
+.meta, figcaption { font-size: .84rem; color: var(--muted); }
+figure { margin: 0; text-align: center; }
+figure img { display: block; width: 100%; height: auto; border-radius: 50%; }
+figcaption { margin-top: 12px; }
+.install { border-top: 1px solid var(--border); padding: 30px 0; }
+.install h2 { margin: 0 0 14px; }
+.install ol { padding-left: 1.4em; line-height: 1.9; color: var(--muted); }
+footer { color: var(--muted); border-top: 1px solid var(--border); padding: 20px 0; font-size: .85rem; }
+@media (max-width: 740px) {
+  .hero { grid-template-columns: 1fr; padding: 35px 0; min-height: 0; }
+  figure { max-width: 365px; margin-inline: auto; }
+}
+.live-clock { position: relative; container-type: inline-size; }
+.clock-readouts { position: absolute; inset: 0; }
+figure .clock-logo, figure .deskra-logo {
+  position: absolute;
+  border-radius: 0;
+  object-fit: fill;
+}
+figure .clock-logo {
+  width: 20%;
+  height: 4.2%;
+  top: 37.857%;
+  left: 40%;
+}
+figure .deskra-logo {
+  width: 16.071%;
+  height: 2.962%;
+  top: 58.929%;
+  left: 41.964%;
+}
+.clock-city { position: absolute; inset: 0; }
+.clock-city strong, .clock-city time:not(.sr-only), .clock-city canvas {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  line-height: 1;
+}
+.clock-city strong { font-family: "Segoe UI", sans-serif; font-size: 1.93cqw; font-weight: 700; }
+.clock-city time:not(.sr-only) {
+  font-family: "Malgun Gothic", sans-serif;
+  font-size: 1.88cqw;
+  font-weight: 700;
+  letter-spacing: .08em;
+  transform: translate(-50%, -50%) scaleX(1.12);
+}
+.clock-city canvas { width: 14.36%; height: 3.08%; }
+.seoul { color: #d62738; }
+.new-york { color: #2465cc; }
+.seoul { right: 17.143%; }
+.new-york { left: 17.143%; }
+.clock-city strong { top: 47.429%; }
+.clock-city time:not(.sr-only) { top: 50%; }
+.clock-city canvas { top: 52.571%; width: 17.33%; }
+.clock-hand {
+  position: absolute;
+  z-index: 1;
+  inset: 24.3% auto auto 50%;
+  width: 2.15%;
+  height: 25.7%;
+  transform: translateX(-50%) rotate(var(--hand-angle, 0deg));
+  transform-origin: 50% 100%;
+  background: #141923;
+  clip-path: polygon(50% 0, 100% 10%, 64% 10%, 64% 100%, 36% 100%, 36% 10%, 0 10%);
+  pointer-events: none;
+}
+.clock-hub {
+  position: absolute;
+  z-index: 2;
+  width: 2%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #141923;
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
+.site-footer address { font-style: normal; display: flex; gap: 8px 16px; flex-wrap: wrap; }
+.site-footer a { text-underline-offset: 3px; }
